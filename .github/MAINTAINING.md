@@ -13,7 +13,7 @@ The changelog of a published release is generated again, without a new build, wi
 
 Old releases are removed with **Actions → Remove old releases** (`keep`: the newest published releases to keep; drafts such as `source` are never removed).
 
-Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/Ramik4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, verifies package name and signature, uploads the two APKs to R2, publishes the release (links to the APKs on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
+Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/Ramik4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, writes the patched APK again smaller (`scripts/shrink_apk.py`: Morphe CLI compresses the patched DEX files at its fastest level; the same files, signed again with the same key), verifies package name and signature, uploads the two APKs to R2, publishes the release (links to the APKs on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
 
 | Variant | File | Package | Theme colors |
 |---|---|---|---|
