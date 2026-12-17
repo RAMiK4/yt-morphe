@@ -3,7 +3,9 @@
 Builds the YouTube part of the Morphe patches changelog for a patches version.
 
 Stable version: the new features of its own section (it already lists everything since the previous stable).
-Dev version: the new features of all dev versions since the last released one (RELEASED).
+Dev version: the new features of all dev versions since the last released one (RELEASED). When the stable
+version before them was not released either (the first dev build after a skipped stable), the new features
+of that stable version follow.
 
 Fixes are not listed: the notes always end with the "Other improvements" heading alone, neither Morphe's
 fixes nor the mod's are listed under it.
@@ -111,6 +113,7 @@ def parse(path):
 
 
 def select(sections, version, released=()):
+    """Sections whose new features are listed, newest first."""
     index = next((i for i, s in enumerate(sections) if s["version"] == version), None)
     if index is None:
         raise SystemExit(f"Version {version} not found in changelog")
@@ -119,6 +122,9 @@ def select(sections, version, released=()):
     selected = []
     for section in sections[index:]:
         if "-dev" not in section["version"]:
+            # A stable version that was not released: its new features follow
+            if section["version"] not in released and section["groups"]:
+                selected.append(section)
             break
         # A dev that was already released listed its own features
         if section["version"] != version and section["version"] in released:
@@ -178,7 +184,11 @@ def main():
     skipped = [plain(t).lower() for t in read_mod_features(args.skipped_features)] if args.skipped_features else []
 
     groups = []
-    features = [item for s in selected for item in s["groups"].get(FEATURE_GROUP, [])] + extra_features
+    features = []
+    for item in (item for s in selected for item in s["groups"].get(FEATURE_GROUP, [])):
+        if item not in features:  # A change listed again in a later version
+            features.append(item)
+    features += extra_features
     features = [item for item in features if not any(t in plain(item).lower() for t in skipped)]
     if features:
         groups.append((GROUPS[FEATURE_GROUP][1], features))
