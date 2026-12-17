@@ -4,7 +4,7 @@
 
 # YT Morphe
 
-YT built with [RLX Patches](https://github.com/Ramik4/rlx-patches): all [Morphe](https://github.com/MorpheApp/morphe-patches) patches, voice-over translation, a built-in video and audio downloader and ready-made settings.
+YT built with [RLX Patches](https://github.com/RAMiK4/rlx-patches): all [Morphe](https://github.com/MorpheApp/morphe-patches) patches, voice-over translation, a built-in video and audio downloader and ready-made settings.
 
 [![Latest release](https://img.shields.io/github/v/release/RAMiK4/yt-morphe?label=Download&sort=date&style=for-the-badge)](https://github.com/RAMiK4/yt-morphe/releases/latest)
 
@@ -42,7 +42,7 @@ Updates install over the previous version without losing data.
 
 | | |
 |---|---|
-| [RLX Patches](https://github.com/Ramik4/rlx-patches), based on [Morphe](https://github.com/MorpheApp) | Patches |
+| [RLX Patches](https://github.com/RAMiK4/rlx-patches), based on [Morphe](https://github.com/MorpheApp) | Patches |
 | Jav1x, MarcaD, Anddea, [Sasha](https://github.com/sashade8-ship-it/morphe-patches-yavot) | Voice-over translation patches |
 | [Lavin](https://github.com/lavinhoque33) | Save to device downloader |
 | [Ramik](https://github.com/RAMiK4) | Extra features and builds |

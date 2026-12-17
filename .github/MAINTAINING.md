@@ -13,7 +13,7 @@ The changelog of a published release is generated again, without a new build, wi
 
 Old releases are removed with **Actions → Remove old releases** (`keep`: the newest published releases to keep; drafts such as `source` are never removed).
 
-Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/Ramik4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, writes the patched APK again smaller (`scripts/shrink_apk.py`: Morphe CLI compresses the patched DEX files at its fastest level; the same files, signed again with the same key), verifies package name and signature, uploads the two APKs to R2, publishes the release (links to the APKs on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
+Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/RAMiK4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, writes the patched APK again smaller (`scripts/shrink_apk.py`: Morphe CLI compresses the patched DEX files at its fastest level; the same files, signed again with the same key), verifies package name and signature, uploads the two APKs to R2, publishes the release (links to the APKs on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
 
 | Variant | File | Package | Theme colors |
 |---|---|---|---|
@@ -31,7 +31,7 @@ The changelog is generated from the Morphe changelog included in RLX Patches (Yo
 - An empty line after each `[spoiler=...]` title
 - No empty line between two spoilers: the next one starts on the line of `[/spoiler]` (`[/spoiler][spoiler=★ Особенности мода »]`, `[/spoiler][spoiler=⊕ Помощь »]`)
 - Download: each variant line is followed directly by its file (`[attachment="<4PDA id>:<file name>"]`, the id comes from the upload on 4PDA), no empty lines; the *Mod information* spoiler starts on the next line
-- Credits: `[i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/Ramik4/rlx-patches]RLX Patches[/URL][/b]`
+- Credits: `[i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]`
 - *Логотип в шапке* (header logo), with the header logos of the app only
 - No long dash (—) in the post, in the notes and translations, or anywhere on GitHub: a hyphen (-) or a colon
 - No "test version" note next to dev patches versions, users could misread it

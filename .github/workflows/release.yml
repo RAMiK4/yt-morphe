@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PATCHES_REPO: Ramik4/rlx-patches
+  PATCHES_REPO: RAMiK4/rlx-patches
   APP_TITLE: YouTube Morphe
   FILE_PREFIX: YT_Morphe
   STRIPLIBS: arm64-v8a
