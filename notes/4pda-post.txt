@@ -2,7 +2,7 @@
 
 [b]Тип:[/b] Модификация
 [b]Версия:[/b] 21.50.522
-[b]Краткое описание:[/b] YouTube Morphe (v2.7.0-dev.5) RLX v2.7.5+VoT (Google & Yandex VoT), Amoled & Original + BBK Clone
+[b]Краткое описание:[/b] YouTube Morphe (v2.7.0-dev.5) RLX v2.7.5+VoT (Google & Yandex VoT), Amoled & Original (BBK Clone)
 
 [spoiler=✔ Что нового в моде »]
 
@@ -33,8 +33,9 @@
 ✓ Закадровый перевод от Google и Yandex (VoT)
 ✓ Встроенный загрузчик видео, аудио, обложек и субтитров (Сохранить на устройство) с офлайн-воспроизведением и SponsorBlock
 ✓ Рекомендуемые настройки с первого запуска, их можно вернуть в любой момент через «Восстановить настройки RLX по умолчанию»
-✓ Два варианта со всеми темами приложения: Amoled (чисто чёрная / белая) и Original (Clone BBK, современная тёмная / мягкая светлая)
-✓ Дополнительная клон-версия с Dynamic Island на поддерживаемых устройствах
+✓ Два варианта, в обоих доступны все темы приложения:
+   • Amoled: чисто чёрная / белая тема по умолчанию
+   • Original: клон-версия (BBK Clone), современная тёмная / мягкая светлая тема по умолчанию и Dynamic Island на поддерживаемых устройствах
 ✓ Проверка обновлений в приложении, со стабильным и тестовым каналами
 
 [right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]
@@ -45,9 +46,9 @@
 [center][b]Скачать ↆ Download[/b][/center]
 
 ▷ Amoled [b][color="#ff0040"]YouTube Morphe v21.50.522[/color][/b] RLX 2.7.5+VoT Mod ✓
-[attachment="ID:YT_Morphe-v21.50.522_RLX-v2.7.5_Amoled.apk"]
+
 ▷ Original [b][color="#ff0040"]YouTube Morphe v21.50.522[/color][/b] RLX 2.7.5+VoT Mod (Clone) ✓
-[attachment="ID:YT_Morphe-v21.50.522_RLX-v2.7.5_Original_BBK.apk"]
+
 [spoiler=☑ Информация о моде »]
 
 [b]• Android:[/b] 10+ (10–17)
@@ -56,9 +57,10 @@
 [b]• Название:[/b] YouTube RLX [size=1](по умолчанию)[/size], YouTube, YouTube Premium, YouTube X, YouTube Morphe, YT Morphe, YT RLX
 [b]• Иконка:[/b] RLX Red [size=1](по умолчанию)[/size], RLX Green, RLX Layered, YouTube (original), YT Analogue, YT Cake, YT Metal
 [b]• Логотип в шапке:[/b] RLX Red YouTube [size=1](по умолчанию)[/size], RLX Green YouTube, RLX Red Premium, RLX Green Premium, YouTube (original), Premium (original)
-[b]• Тема (версии):[/b] Amoled (чисто чёрная / белая), Original (современная тёмная / мягкая светлая) + Material You + Разные
+[b]• Варианты:[/b] Amoled и Original (клон-версия, BBK Clone)
+[b]• Тема:[/b] Amoled - чисто чёрная / белая, Original - современная тёмная / мягкая светлая [size=1](по умолчанию)[/size] + Material You + Разные
 [b]• Voice over Translate:[/b] Google, Yandex VoT
-[b]• Dynamic Island:[/b] Для BBK (cn): vivo, iqoo, oppo, oneplus
+[b]• Dynamic Island:[/b] в варианте Original, для BBK (cn): vivo, iqoo, oppo, oneplus
 
 [size=1]ⓘ Название приложения, иконку, логотип в шапке, тему оформления и макет интерфейса можно изменить и настроить как угодно: Настройки (RLX) > Приложение > Персонализация RLX ⫶[/size]
 
@@ -66,7 +68,7 @@
 
 [b]⊕ Для работы модов требуется MicroG:[/b]
 [b]✔ [color="#ff0040"]MicroG RE[/color][/b] [size=1](by WSTxda)[/size]
-🔗 [url="https://github.com/MorpheApp/MicroG-RE/releases/download/7.4.0/microg-7.4.0-noicon-arm64-v8a.apk"][color="#808080"]MicroG_RE-7.4.0.apk[/color][/url] (43,8 МБ)
+🔗 [url="https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2/microg-7.6.2-noicon-arm64-v8a.apk"][color="#808080"]MicroG_RE-7.6.2.apk[/color][/url] (44 МБ)
 [size=1][i](если эта версия MicroG уже установлена, скачивать её заново не нужно)[/i][/size]
 
 1 - Сначала нужно установить MicroG RE [size=1](и обязательно предоставить ему разрешение на работу в фоне)[/size]
