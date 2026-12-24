@@ -18,6 +18,11 @@ on:
         required: false
         default: false
         type: boolean
+      test_amoled:
+        description: "Test only: also build the Amoled variant (its package name gets the local tokens of Morphe MicroG, the clone does not)"
+        required: false
+        default: false
+        type: boolean
       update_preview:
         description: "Test only: the build offers the latest release, to preview the update dialog"
         required: false
@@ -504,8 +509,9 @@ jobs:
             build_variant morphe "Amoled"       app.morphe.android.youtube false pure_black
           else
           build_variant hiby   "Original_BBK" com.hiby.music              true  rlx
-          # Amoled: pure black / white by default; test builds (not published): only the clone variant, which is the one tested
-          if [ "${{ inputs.publish }}" = "true" ]; then
+          # Amoled: pure black / white by default; test builds (not published): only the clone variant, which is the
+          # one tested, unless test_amoled is checked
+          if [ "${{ inputs.publish }}" = "true" ] || [ "${{ inputs.test_amoled }}" = "true" ]; then
           build_variant morphe "Amoled"       app.morphe.android.youtube false pure_black
           fi
           fi
