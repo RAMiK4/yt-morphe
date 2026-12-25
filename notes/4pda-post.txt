@@ -2,7 +2,7 @@
 
 [b]Тип:[/b] Модификация
 [b]Версия:[/b] 21.50.524
-[b]Краткое описание:[/b] YouTube Morphe (v2.8.0-dev.2) RLX v2.8.2+VoT (Google & Yandex VoT), Amoled & Original (BBK Clone)
+[b]Краткое описание:[/b] YouTube Morphe (v2.8.0-dev.2) RLX v2.8.2+VoT (Google & Yandex VoT)
 
 [spoiler=✔ Что нового в моде »]
 
@@ -33,9 +33,7 @@
 ✓ Закадровый перевод от Google и Yandex (VoT)
 ✓ Встроенный загрузчик видео, аудио, обложек и субтитров (Сохранить на устройство) с офлайн-воспроизведением и SponsorBlock
 ✓ Рекомендуемые настройки с первого запуска, их можно вернуть в любой момент через «Восстановить настройки RLX по умолчанию»
-✓ Два варианта, в обоих доступны все темы приложения:
-   • Amoled: чисто чёрная / белая тема по умолчанию
-   • Original: клон-версия (BBK Clone), современная тёмная / мягкая светлая тема по умолчанию и Dynamic Island на поддерживаемых устройствах
+✓ Все темы приложения, по умолчанию современная тёмная / мягкая светлая
 ✓ Проверка обновлений в приложении, со стабильным и тестовым каналами
 
 [right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]
@@ -45,9 +43,7 @@
 [/spoiler]
 [center][b]Скачать ↆ Download[/b][/center]
 
-▷ Amoled [b][color="#ff0040"]YouTube Morphe v21.50.524[/color][/b] RLX 2.8.2+VoT Mod ✓
-
-▷ Original [b][color="#ff0040"]YouTube Morphe v21.50.524[/color][/b] RLX 2.8.2+VoT Mod (Clone) ✓
+▷ [b][color="#ff0040"]YouTube Morphe v21.50.524[/color][/b] RLX 2.8.2+VoT Mod ✓
 
 [spoiler=☑ Информация о моде »]
 
@@ -57,10 +53,8 @@
 [b]• Название:[/b] YouTube RLX [size=1](по умолчанию)[/size], YouTube, YouTube Premium, YouTube X, YouTube Morphe, YT Morphe, YT RLX
 [b]• Иконка:[/b] RLX Red [size=1](по умолчанию)[/size], RLX Green, RLX Layered, YouTube (original), YT Analogue, YT Cake, YT Metal
 [b]• Логотип в шапке:[/b] RLX Red YouTube [size=1](по умолчанию)[/size], RLX Green YouTube, RLX Red Premium, RLX Green Premium, YouTube (original), Premium (original)
-[b]• Варианты:[/b] Amoled и Original (клон-версия, BBK Clone)
-[b]• Тема:[/b] Amoled - чисто чёрная / белая, Original - современная тёмная / мягкая светлая [size=1](по умолчанию)[/size] + Material You + Разные
+[b]• Тема:[/b] современная тёмная / мягкая светлая [size=1](по умолчанию)[/size] + Material You + Разные
 [b]• Voice over Translate:[/b] Google, Yandex VoT
-[b]• Dynamic Island:[/b] в варианте Original, для BBK (cn): vivo, iqoo, oppo, oneplus
 
 [size=1]ⓘ Название приложения, иконку, логотип в шапке, тему оформления и макет интерфейса можно изменить и настроить как угодно: Настройки (RLX) > Приложение > Персонализация RLX ⫶[/size]
 

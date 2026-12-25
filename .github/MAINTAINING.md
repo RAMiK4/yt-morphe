@@ -5,9 +5,7 @@
 1. **Source APK**: the original YouTube APK (arm64, full APK) is attached to the draft release `source`. Replace it when a new YouTube version is supported. Do not delete or publish this draft.
 2. **Actions → Release YT Morphe → Run workflow**
    - `rlx`: `release` (latest RLX Patches release), a release tag such as `v2.4.6`, or a branch of RLX Patches (test builds only)
-   - `publish`: check it for a release. Unchecked (the default) builds a test APK (Original_BBK only) into the run's *Artifacts* only
-   - `test_amoled` (test builds): the Amoled variant is built instead of the clone, such as to test the local tokens of Morphe MicroG, which the clone package name does not get
-   - `extra_patches` (test builds): patches that are off by default, separated by commas, such as `Dynamic Island above the status bar`
+   - `publish`: check it for a release. Unchecked (the default) builds a test APK into the run's *Artifacts* only
    - `update_preview` (test builds): the APK offers the latest release, to see the update dialog
    - `r2_test` (test builds, with `update_preview`): the APK and its update info are uploaded to R2 as test files (`apk/test_*`, `updates/*-test.json`) and the APK checks those; the next published build removes them
 
@@ -15,14 +13,15 @@ The changelog of a published release is generated again, without a new build, wi
 
 Each published build removes the older releases at its end: the newest 3 published releases stay (the new one and the two before it); older ones are removed with their tags, and so are the tags of releases removed by hand. Drafts such as `source` are never touched. To remove them at another time or keep another number: **Actions → Remove old releases** (`keep`).
 
-Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/RAMiK4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, writes the patched APK again smaller (`scripts/shrink_apk.py`: Morphe CLI compresses the patched DEX files at its fastest level; the same files, signed again with the same key), verifies package name and signature, uploads the two APKs to R2, publishes the release (links to the APKs on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
+Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/RAMiK4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, writes the patched APK again smaller (`scripts/shrink_apk.py`: Morphe CLI compresses the patched DEX files at its fastest level; the same files, signed again with the same key), verifies package name and signature, uploads the APK to R2, publishes the release (links to the APK on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
 
-| Variant | File | Package | Theme colors |
+There is one version of the app. `Clone app` is not used: the local tokens of Morphe MicroG need the package name of Morphe.
+
+| Update info | File | Package | Theme colors |
 |---|---|---|---|
-| `morphe` | `YT_Morphe-v<YouTube>_RLX-v<RLX>_Amoled.apk` | `app.morphe.android.youtube` | All in-app themes, Pure Black / White by default (Theme option `inAppDefaultColors`: `pure_black`) |
-| `hiby` | `YT_Morphe-v<YouTube>_RLX-v<RLX>_Original_BBK.apk` | `com.hiby.music` (Clone app) | All in-app themes, Modern Dark #0F0F0F / Soft Light #F0F0F0 by default (`rlx`) |
+| `morphe` | `YouTube_Morphe-v<YouTube>_RLX-v<RLX>_Mod.apk` | `app.morphe.android.youtube` | All in-app themes, Modern Dark #0F0F0F / Soft Light #F0F0F0 by default (`rlx/defaults.json` of RLX Patches) |
 
-Test builds add the build number: `..._RLX-v<RLX>-b<build>_Original_BBK.apk`. Release tags are `v<YouTube>-rlx<RLX>-p<Morphe>-b<build>` (earlier releases: `v<YouTube>-p<Morphe>-b<build>`).
+Test builds add the build number: `..._RLX-v<RLX>-b<build>_Mod.apk`. Release tags are `v<YouTube>-rlx<RLX>-p<Morphe>-b<build>` (earlier releases: `v<YouTube>-p<Morphe>-b<build>`).
 
 The changelog is generated from the Morphe changelog included in RLX Patches (YouTube only), for the Morphe version RLX Patches is based on, newest first: a stable version lists the new features of its own section; a dev version lists the new features of all dev versions since the last one released here, followed by those of the stable version before them when that one was not released either. Morphe features that do not apply to the mod are listed in `notes/skipped-features.md` and left out. Fixes are not listed: the notes always end with the heading `🔧 Other improvements` alone. The release notes start with the reminder to install the downloaded APK; the app shows its own note in the app language, and the two headings in the app language too. Only when a release skips versions (such as the first dev build after a stable one), important features of the skipped versions can be added under `## <Morphe version>` in `notes/extra-features.md`; they are listed after the Morphe new features of that version. The release notes and the in-app dialog show three headings: `✨ New features`, `🌟 Mod features` (`notes/mod-features.md`, in every release) and `🔧 Other improvements`; the release notes then add the RLX Patches line and the files. The app shows the headings in its own language. Release notes use `##` headings (GitHub draws a thin rule under them), the in-app dialog shows each title bold with a thin rule under it. Optional translations for the in-app dialog: `changelog/<language>.md` whose first line is `<!-- <Morphe version> -->`.
 
@@ -32,28 +31,27 @@ The changelog is generated from the Morphe changelog included in RLX Patches (Yo
 
 - An empty line after each `[spoiler=...]` title
 - No empty line between two spoilers: the next one starts on the line of `[/spoiler]` (`[/spoiler][spoiler=★ Особенности мода »]`, `[/spoiler][spoiler=⊕ Помощь »]`)
-- Download: each variant line is followed by one empty line for its file (the attachment is added on 4PDA, after the upload), no other empty lines; the *Mod information* spoiler starts on the next line
-- Mod features: the two variants in one item, a line for each (Original is the BBK Clone, with Dynamic Island), so neither reads as a third version
+- Download: one line for the app, followed by one empty line for its file (the attachment is added on 4PDA, after the upload), no other empty lines; the *Mod information* spoiler starts on the next line
 - Credits: `[i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]`
 - *Логотип в шапке* (header logo), with the header logos of the app only
 - No long dash (—) in the post, in the notes and translations, or anywhere on GitHub: a hyphen (-) or a colon
 - No "test version" note next to dev patches versions, users could misread it
 - What's new is a plain list, without a line for the YouTube and patches versions (such as "YouTube 21.44.528, Morphe Patches 2.1.0 (стабильная версия)"). A stable version lists its full changelog, the best YouTube features first; a dev version lists the new features of all dev versions since the last release
 - Link titles in `[color="#808080"]`, followed by the file size
-- Section order: header, What's new, Features, Download (Amoled, then Original), Mod info, Help (MicroG RE, playback fixes)
+- Section order: header, What's new, Features, Download, Mod info, Help (MicroG RE, playback fixes)
 
 ## Configuration
 
 | File | Purpose |
 |---|---|
-| `addons/rlx/` | Changes of the mod to RLX Patches files (`git apply` patches, applied in name order; skipped once RLX Patches includes them, the build fails if one no longer applies): `theme-default-colors.patch` (the Theme option `inAppDefaultColors`). RLX Patches 2.6.0 puts the Updates screen at the end of the App section itself |
+| `addons/rlx/` | Changes of the mod to RLX Patches files (`git apply` patches, applied in name order; skipped once RLX Patches includes them, the build fails if one no longer applies). None at the moment |
 | `extras/` | Additional patches: update check and experimental notice. Strings of `extras/strings/<locale>/` are appended to the YouTube ones (the build fails if RLX Patches already has one of them). The update checker also turns off the patches update check of the RLX about page |
 
-Variant options (package, theme colors) are set in `build_variant` calls of `.github/workflows/release.yml`. Settings, icons and theme defaults come from RLX Patches (`rlx/defaults.json` there).
+The package is set in the `build_app` call of `.github/workflows/release.yml`. Settings, icons and theme defaults come from RLX Patches (`rlx/defaults.json` there).
 
 ## Downloads (Cloudflare R2)
 
-Published builds are uploaded to the R2 bucket `R2_BUCKET` (the variable `DL_BASE_URL` is required to publish; the APKs are not attached to the GitHub release): the APKs to `apk/`, the update info to `updates/<variant>.json`, and also to `updates/<variant>-stable.json`, for now every published build, also on a dev Morphe version (the update channel *Stable versions only* of the app checks that file). The apps check `DL_BASE_URL/updates/<variant>.json` and download the APK from `DL_BASE_URL/apk/`, so they no longer depend on GitHub. The APKs of the last 3 builds are kept. `cloudflare/worker.js` is the Worker (`cdn`) that serves the bucket (binding `BUCKET`, read only). `updates/*.json` in this repository stays up to date for builds that still check GitHub.
+Published builds are uploaded to the R2 bucket `R2_BUCKET` (the variable `DL_BASE_URL` is required to publish; the APKs are not attached to the GitHub release): the APKs to `apk/`, the update info to `updates/morphe.json`, and also to `updates/morphe-stable.json`, for now every published build, also on a dev Morphe version (the update channel *Stable versions only* of the app checks that file). The apps check `DL_BASE_URL/updates/morphe.json` and download the APK from `DL_BASE_URL/apk/`, so they no longer depend on GitHub. The APKs of the last 3 builds are kept. The update info of the clone of earlier releases (`hiby`) stays as it was, the clone gets no new builds. `cloudflare/worker.js` is the Worker (`cdn`) that serves the bucket (binding `BUCKET`, read only). `updates/*.json` in this repository stays up to date for builds that still check GitHub.
 
 With the optional D1 binding `STATS` (database `stats`), the Worker counts per day the APK downloads per file and the update checks per variant, which is about the number of installs in use; only the path, the day and a count are stored. The page `DL_BASE_URL/stats?key=<STATS_KEY>` shows the counts, once the secret `STATS_KEY` is set on the Worker (Settings → Variables and Secrets); without it the page does not exist. Ready-made queries for the D1 console: `cloudflare/stats.sql`.
 

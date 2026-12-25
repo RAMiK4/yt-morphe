@@ -44,7 +44,7 @@
 • Google ve Yandex ile sesli çeviri
 • Videolar, sesler, küçük resimler ve altyazılar için yerleşik indirici (Cihaza kaydet), çevrimdışı oynatma ve SponsorBlock ile
 • İlk açılıştan itibaren önerilen ayarlar, "RLX varsayılan ayarlarını geri yükle" ile her zaman geri yüklenebilir
-• Tüm uygulama içi temalarla iki sürüm: Amoled (Saf Siyah / Beyaz) ve Original (BBK Klon, Modern Koyu / Yumuşak Açık)
+• Tüm uygulama içi temalar, varsayılan: Modern Koyu / Yumuşak Açık
 • Kararlı ve geliştirme kanallarıyla uygulama içi güncelleme denetimi
 
 🔧 Diğer iyileştirmeler
