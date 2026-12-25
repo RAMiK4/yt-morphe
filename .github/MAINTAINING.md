@@ -6,7 +6,8 @@
 2. **Actions → Release YT Morphe → Run workflow**
    - `rlx`: `release` (latest RLX Patches release), a release tag such as `v2.4.6`, or a branch of RLX Patches (test builds only)
    - `publish`: check it for a release. Unchecked (the default) builds a test APK (Original_BBK only) into the run's *Artifacts* only
-   - `test_amoled` (test builds): the Amoled variant is built too, such as to test the local tokens of Morphe MicroG, which the clone package name does not get
+   - `test_amoled` (test builds): the Amoled variant is built instead of the clone, such as to test the local tokens of Morphe MicroG, which the clone package name does not get
+   - `extra_patches` (test builds): patches that are off by default, separated by commas, such as `Dynamic Island above the status bar`
    - `update_preview` (test builds): the APK offers the latest release, to see the update dialog
    - `r2_test` (test builds, with `update_preview`): the APK and its update info are uploaded to R2 as test files (`apk/test_*`, `updates/*-test.json`) and the APK checks those; the next published build removes them
 
