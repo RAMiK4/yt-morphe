@@ -20,14 +20,9 @@ YT built with [RLX Patches](https://github.com/RAMiK4/rlx-patches): all Morphe p
 
 The changes of each version are listed in the [releases](https://github.com/RAMiK4/yt-morphe/releases).
 
-## 📱 Variants
+## 📱 Themes
 
-| Variant | |
-|---|---|
-| **Amoled** (`…_Amoled.apk`) | All in-app themes, Pure Black / White by default |
-| **Original_BBK** (`…_Original_BBK.apk`) | All in-app themes, Modern Dark / Soft Light by default, plus BBK Dynamic Island for BBK cn devices |
-
-Both variants can be installed side by side. Theme colors can be changed at any time: *RLX settings → General*.
+All in-app themes, Modern Dark / Soft Light by default. Theme colors can be changed at any time: *RLX settings → General*.
 
 ## 💛 Credits
 

@@ -35,7 +35,11 @@
 - No fix lists and no counts of fixes. Release title: "YouTube Morphe v<app> · RLX Patches <RLX>"; on the device the
   app names are YouTube RLX / YT Music RLX ("Morphe" there only in the APK file names).
 - No package names and no theme color codes in the notes, the files table (file and themes only) or the
-  README variants. Variants in the notes: "Amoled (…)" and "Original (BBK Clone, …)".
+  README.
+- One version of the app per release (owner's rule): package name of Morphe, no clone, the original RLX theme colors
+  (no Amoled variant), file `YouTube_Morphe-v<app>_RLX-v<RLX>_Mod.apk` (test builds: `...-b<build>_Mod.apk`).
+- Default settings are the ones of RLX (`rlx/defaults.json` of RLX Patches). Before a build on a newer Morphe version,
+  list the settings Morphe added since the last release and let the owner choose their defaults from options.
 - To fix the notes of a published release: Actions → Update release notes (`release-notes.yml`).
 - Translations: before every release, write `changelog/tr.md` and `changelog/ru.md` for its Morphe version (first
   line `<!-- <version> -->`, the same text as the English notes of the app, translated). The app shows them in its
