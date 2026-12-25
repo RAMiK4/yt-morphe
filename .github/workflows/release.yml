@@ -9,7 +9,7 @@ on:
         default: "release"
         type: string
       morphe:
-        description: "Test only: build the Amoled variant from Morphe Patches instead, such as RAMiK4/morphe-patches@branch (official patches only, no mod patches)"
+        description: "Test only: build from Morphe Patches instead, such as RAMiK4/morphe-patches@branch (official patches only, no mod patches)"
         required: false
         default: ""
         type: string
@@ -40,7 +40,7 @@ concurrency:
 env:
   PATCHES_REPO: RAMiK4/rlx-patches
   APP_TITLE: YouTube Morphe
-  FILE_PREFIX: YT_Morphe
+  FILE_PREFIX: YouTube_Morphe
   STRIPLIBS: arm64-v8a
   # Time zone of the phone the test builds are unzipped on
   LOCAL_TZ: Asia/Dubai
@@ -289,7 +289,7 @@ jobs:
           fi
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/morphe.keystore"
 
-      - name: Build variants
+      - name: Build APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -378,16 +378,19 @@ jobs:
             else echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$1"; fi
           }
 
-          # $1 id, $2 file name suffix, $3 package, $4 clone, $5 default colors in the app (rlx, pure_black)
-          build_variant() {
-            local id=$1 suffix=$2 pkg=$3 clone=$4 colors=$5
+          # The only version: the package name of Morphe, with the RLX theme colors and settings
+          # $1 id (update info), $2 package
+          build_app() {
+            local id=$1 pkg=$2
             local opts="$RUNNER_TEMP/options-$id.json"
             local base="${FILE_PREFIX}-v${YT_VERSION}_${BUILD_LABEL}"
             # Test builds keep their build number, so that two of them are told apart on the phone
             [ "${{ inputs.publish }}" = "true" ] || base="${base}-b${BUILD}"
-            local out="$RUNNER_TEMP/out/${base}_${suffix}.apk"
+            # A Morphe Patches test build is not the mod
+            [ "$MORPHE_MODE" = "true" ] || base="${base}_Mod"
+            local out="$RUNNER_TEMP/out/${base}.apk"
 
-            echo "::group::Variant $id ($pkg)"
+            echo "::group::$pkg"
             # Notes of this build: English from Morphe; other languages from changelog/<language>.md,
             # only if its first line <!-- version --> matches the patches version. The app shows them
             # when it is the latest build, and the update info carries them.
@@ -404,7 +407,6 @@ jobs:
                 '. + {($lang): $text}' <<< "$changelogs")
             done
             jq --slurpfile yt "$RUNNER_TEMP/yt-patches.json" \
-               --argjson clone "$clone" --arg pkg "$pkg" --arg colors "$colors" \
                --arg updurl "$(update_url "$id")" \
                --arg stableurl "$(update_url "$id-stable")" \
                --argjson changelogs "$changelogs" \
@@ -416,17 +418,13 @@ jobs:
                 .value.enabled = ((.key as $k | $yt[0] | index($k)) != null
                                   or .key == "Change installer source")
               )
-              | if .[0].patches["Clone app"] then .[0].patches["Clone app"].enabled = $clone else . end
-              | if $clone then opt("Clone app"; "packageName"; $pkg) else . end
-              # Theme colors changed in the app, starting with the colors of the variant
+              | if .[0].patches["Clone app"] then .[0].patches["Clone app"].enabled = false else . end
+              # Theme colors changed in the app, starting with the RLX colors
               # A Morphe Patches test build keeps the colors of its Theme patch
               | if .[0].patches["Theme"] then
                   opt("Theme"; "darkThemeColor"; "in-app")
                   | opt("Theme"; "lightThemeColor"; "in-app")
                 else . end
-              # The option is new in RLX Patches 2.4.6: without it the app starts with the RLX colors
-              | if (.[0].patches["Theme"].options // {}) | has("inAppDefaultColors")
-                then opt("Theme"; "inAppDefaultColors"; $colors) else . end
               # Patches of the mod (extras/), not in a Morphe Patches test build
               | if .[0].patches["Update checker"] then
                   opt("Update checker"; "updateUrl"; $updurl)
@@ -436,8 +434,6 @@ jobs:
                   | opt("Update checker"; "versionInfo"; $verinfo)
                 else . end
             ' "$RUNNER_TEMP/base.json" > "$opts"
-            [ "$MORPHE_MODE" = "true" ] || jq -e '.[0].patches["Theme"].options | has("inAppDefaultColors")' "$opts" >/dev/null \
-              || echo "::notice::RLX Patches $RLX_VER has no option for the default colors in the app: $id starts with the RLX colors"
             jq -r '.[].patches | to_entries[] | select(.value.enabled) | "  ✓ \(.key)"' "$opts"
             [ "$MORPHE_MODE" != "true" ] || jq -c '.[0] | {keys: keys, patches: (.patches | keys | .[0:10])}' "$RUNNER_TEMP/base.json"
 
@@ -495,20 +491,18 @@ jobs:
               > "$RUNNER_TEMP/update-$id.json"
             # Stable channel (updates/<id>-stable.json): every published build, also on a dev Morphe version
             cp "$RUNNER_TEMP/update-$id.json" "$RUNNER_TEMP/update-$id-stable.json"
+            # The clone of earlier releases gets no builds of its own: its update dialog offers this app, with a
+            # note that it is installed as a new app
+            jq '.variant = "hiby"
+                | .changelogs.en = "ⓘ This version replaces the clone and is installed as a new app. Export your settings in the clone and import them in the new app, then uninstall the clone.\n\n" + .changelogs.en
+                | if .changelogs.tr then .changelogs.tr = "ⓘ Bu sürüm klonun yerine geçer ve yeni bir uygulama olarak kurulur. Ayarlarınızı klondan dışa aktarıp yeni uygulamada içe aktarın, sonra klonu kaldırın.\n\n" + .changelogs.tr else . end
+                | if .changelogs.ru then .changelogs.ru = "ⓘ Эта версия заменяет клон и устанавливается как новое приложение. Экспортируйте настройки в клоне и импортируйте их в новом приложении, затем удалите клон.\n\n" + .changelogs.ru else . end
+                | .changelog = .changelogs.en' "$RUNNER_TEMP/update-$id.json" > "$RUNNER_TEMP/update-hiby.json"
+            cp "$RUNNER_TEMP/update-hiby.json" "$RUNNER_TEMP/update-hiby-stable.json"
             echo "::endgroup::"
           }
 
-          # Original_BBK: clone com.hiby.music, the RLX colors (dark #0F0F0F, light #F0F0F0) and settings
-          if [ "$MORPHE_MODE" = "true" ]; then
-            # Morphe Patches test build: only Amoled, as Morphe makes it
-            build_variant morphe "Amoled"       app.morphe.android.youtube false pure_black
-          else
-          build_variant hiby   "Original_BBK" com.hiby.music              true  rlx
-          # Amoled: pure black / white by default; test builds (not published): only the clone variant, which is the one tested
-          if [ "${{ inputs.publish }}" = "true" ]; then
-          build_variant morphe "Amoled"       app.morphe.android.youtube false pure_black
-          fi
-          fi
+          build_app morphe app.morphe.android.youtube
 
       - name: Set local time of test build
         if: ${{ !inputs.publish }}
@@ -559,7 +553,7 @@ jobs:
           if [ "$PUBLISH" = "true" ]; then
             api list-objects-v2 --bucket "$R2_BUCKET" --prefix apk/ --output json \
               | jq -r '[.Contents // [] | .[] | select(.Key | startswith("apk/test_") | not)]
-                       | sort_by(.LastModified) | reverse | .[6:][] | .Key' > "$RUNNER_TEMP/old.txt"
+                       | sort_by(.LastModified) | reverse | .[3:][] | .Key' > "$RUNNER_TEMP/old.txt"
             api list-objects-v2 --bucket "$R2_BUCKET" --output json \
               | jq -r '.Contents // [] | .[] | .Key | select(startswith("apk/test_") or (startswith("updates/") and endswith("-test.json")))' >> "$RUNNER_TEMP/old.txt"
             while IFS= read -r key; do
@@ -572,8 +566,7 @@ jobs:
       - name: Publish release
         if: ${{ inputs.publish }}
         run: |
-          HIBY=$(basename "$RUNNER_TEMP"/out/*_Original_BBK.apk)
-          MORPHE=$(basename "$RUNNER_TEMP"/out/*_Amoled.apk)
+          APK=$(basename "$RUNNER_TEMP"/out/*_Mod.apk)
           # The APKs are on R2 only (uploaded in the step before), the release links to them
           apk_link() { echo "[\`$1\`]($DL_BASE_URL/apk/$1)"; }
           {
@@ -590,8 +583,7 @@ jobs:
             # File and themes only, no package names
             echo "| File | Theme |"
             echo "|---|---|"
-            echo "| $(apk_link "$MORPHE") | All in-app themes, Pure Black / White by default |"
-            echo "| $(apk_link "$HIBY") | All in-app themes, Modern Dark / Soft Light by default |"
+            echo "| $(apk_link "$APK") | All in-app themes, Modern Dark / Soft Light by default |"
           } > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" \
             --title "$APP_TITLE v$YT_VERSION · RLX Patches $RLX_VER" \
@@ -602,13 +594,9 @@ jobs:
         if: ${{ inputs.publish }}
         run: |
           mkdir -p updates
-          cp "$RUNNER_TEMP/update-hiby.json" updates/hiby.json
-          cp "$RUNNER_TEMP/update-morphe.json" updates/morphe.json
-          # Stable channel: every published build
-          for id in hiby morphe; do
-            if [ -f "$RUNNER_TEMP/update-$id-stable.json" ]; then
-              cp "$RUNNER_TEMP/update-$id-stable.json" "updates/$id-stable.json"
-            fi
+          # Both channels, for the app and for the clone of earlier releases
+          for id in morphe morphe-stable hiby hiby-stable; do
+            cp "$RUNNER_TEMP/update-$id.json" "updates/$id.json"
           done
           git config user.name "RAMiK4"
           git config user.email "60112744+RAMiK4@users.noreply.github.com"
