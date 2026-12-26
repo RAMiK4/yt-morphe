@@ -2,7 +2,7 @@
 
 [b]Тип:[/b] Модификация
 [b]Версия:[/b] 21.50.524
-[b]Краткое описание:[/b] YouTube Morphe (v2.8.0) RLX v2.9.0+VoT (Google & Yandex VoT), Original+, Interface Colors, Amoled & Material You, Glass
+[b]Краткое описание:[/b] YouTube Morphe (v2.8.0) RLX v2.9.0+VoT (Google & Yandex VoT), Original, Amoled & Material You, Interface Colors, Glass
 
 [spoiler=✔ Что нового в моде »]
 
