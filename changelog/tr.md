@@ -19,11 +19,14 @@
 • Uygulamanın tek sürümü: önceki iki sürümün yerine geçer, klon artık güncellenmez
 
 🌟 Mod özellikleri
-• RLX Patches: YouTube için tüm Morphe yamaları, RLX ayarları, simgeleri ve önerilen varsayılanlarıyla
-• Google ve Yandex ile sesli çeviri
-• Videolar, sesler, küçük resimler ve altyazılar için yerleşik indirici (Cihaza kaydet), çevrimdışı oynatma ve SponsorBlock ile
-• İlk açılıştan itibaren önerilen ayarlar, "RLX varsayılan ayarlarını geri yükle" ile her zaman geri yüklenebilir
-• Tüm uygulama içi temalar, varsayılan: Modern Koyu / Yumuşak Açık
-• Kararlı ve geliştirme kanallarıyla uygulama içi güncelleme denetimi
+• Tüm ana Morphe yamaları, ilk açılıştan itibaren RLX görünümü ve hazır ayarlarıyla
+• Cam tasarım: menüler, oynatıcı düğmeleri, küçük resim rozetleri ve gezinme çubuğu
+• Ortam renkleri: arayüz, izleme sayfası ve Shorts videonun renklerine uyum sağlar
+• Reklamsız, arka planda oynatma, pencere içinde pencere
+• Videolar için sesli çeviri: Google ve Yandex (VoT)
+• Video, ses, küçük resim ve altyazıları cihaza indirme, çevrimdışı oynatıcı ile
+• Akışta görüntülenme ve beğeni sayısı, Shorts'ta görüntülenme sayısı
+• İsteğe bağlı: SponsorBlock, DeArrow, sıvı cam, video yer imleri
+• Uygulama içi güncelleme denetimi
 
 🔧 Diğer iyileştirmeler
