@@ -2,6 +2,25 @@
      Only for releases that skip versions (such as the first dev build after a stable one), or for a new feature of the mod
      in that version (such as a new feature of RLX Patches); most versions have no section. -->
 
+## 2.9.0-dev.1
+
+* **GmsCore support:** Use Morphe MicroG 8.0 with package name `app.morphe.android.gms`
+* **Ambient mode:** Add Watch page ambient colors
+* **Captions:** Hide captions while dragging down in fullscreen
+* **Disable double tap actions:** Add option to disable the double-tap seek pill
+* **Force animations:** Move the seekbar progress of the Shorts player continuously
+* **Glass player control buttons:** Add an option to hide the light edge
+* **Hide layout components:** Show full video titles in feeds
+* **Hide video action buttons:** Add an option to hide the like count
+* **Liquid glass:** Add an option to draw the player and miniplayer buttons as liquid glass in place of the blur
+* **Navigation bar:** Add an option to move You to the toolbar
+* **Playlist improvements:** Add option to keep the position of the playlist panel when a video is tapped
+* **Video bookmarks:** Delete all bookmarks of a video with a tap and hold
+* **Spoof video streams:** Add "Morphe MicroG stream spoofing"
+* **Discord Rich Presence:** Show animated discord presence status images
+* Add `Restore old YouTube font` patch
+* Add Liquid glass navigation bar, Shorts seekbar position, and Shorts custom liked heart
+
 ## 2.8.0
 
 * One version of the app: it replaces both earlier variants, the clone gets no new builds

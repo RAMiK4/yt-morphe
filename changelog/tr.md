@@ -1,5 +1,17 @@
-<!-- 2.8.0 -->
+<!-- 2.9.0-dev.1 -->
 ✨ Yeni özellikler
+• Altyazılar: Çevrilmiş altyazılar indirilen videolarla birlikte kaydedilir
+• DeArrow: "Bulanıklaştırılmamış küçük resimleri göster" ayarı kaldırıldı, YouTube'un hassas içerik olarak bulanıklaştırdığı küçük resimler hep bulanık kalır
+• Animasyonları zorla: "Arama çubuğu imlecini canlandır" ayarı eklendi, imleç solarken daha az kare çizilir
+• Düzen bileşenlerini gizle: Yorumlar bandı ve Siz menüsü filtrelerine kendi metninizi ekleyebilirsiniz
+• Shorts bileşenlerini gizle: Üstteki Gemini ve doğrudan mesaj simgeleri gizlenebilir
+• Gezinme çubuğu: Cam kenar, cam oynatıcı denetimlerinin kenarıyla eşleştirilebilir
+• Niconico yorumları: Çevrilen yorumlar için renk eklendi
+• Oynatıcı: Oynatıcı simgeleri seçili tema renginde gösterilebilir
+• Dizi Takipçisi: Bölümler tek tek gizlenip geri getirilebilir
+• Ayarlar: İlgili anahtarlar listelerde birleştirildi
+• Yorumları çevir yaması eklendi
+• Litho iş parçacığı sınırını devre dışı bırakma ayarı eklendi
 • MicroG desteği: app.morphe.android.gms paket adlı Morphe MicroG 8.0 kullanılır
 • Ambiyans modu: "İzleme sayfası ortam renkleri" eklendi
 • Altyazılar: Tam ekranda aşağı sürüklerken altyazılar gizlenir
@@ -16,7 +28,6 @@
 • Discord Rich Presence: Animasyonlu durum görselleri gösterilir
 • Eski YouTube yazı tipini geri yükle yaması eklendi
 • Sıvı cam gezinme çubuğu, Shorts zaman çubuğu konumu ve özel Shorts beğenilen kalp eklendi
-• Uygulamanın tek sürümü: önceki iki sürümün yerine geçer, klon artık güncellenmez
 
 🌟 Mod özellikleri
 • Tüm ana Morphe yamaları, ilk açılıştan itibaren RLX görünümü ve hazır ayarlarıyla
