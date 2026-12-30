@@ -1,5 +1,15 @@
-<!-- 2.9.0-dev.6 -->
+<!-- 2.9.0-dev.7 -->
 ✨ Yeni özellikler
+• Akış video menüsü: Kanalı aç kısayolu eklendi
+• Arayüz ortam renkleri: Akış kartlarından açılan yorum paneli de ışıklandırılır
+• Oynatıcı: Videonun altındaki eylem düğmeleri özelleştirilebilir
+• Arka planda oynatma kısıtlamalarını kaldır: Shorts arka planda ve ekran kapalıyken oynamaya devam eder
+• SponsorBlock: Bir bölüme dokununca video o bölüme atlar
+• Sesli çeviri: Yandex için kaynak dil ayarı eklendi
+• Ses odağını yoksay yaması eklendi
+• Ayarlar: Daha fazla anahtar listelerde birleştirildi
+• Cam ekranı ve YT Music için sıvı cam eklendi
+• Cam yenileme göstergesi ve gizli mini oynatıcının cam sekmesi eklendi
 • SponsorBlock: Bölümlere verdiğiniz oylar gösterilir ve geri alınabilir
 • Altyazılar: Altyazı seçimleri kanala göre hatırlanır
 • Cam oynatıcı kontrol düğmeleri: Arama çubuğu küçük resimlerindeki zaman damgası, bölüm ve en çok yeniden oynatılan etiketleri, oynatıcı düğmelerinin ayarlarıyla cam veya sıvı cam olarak çizilir
