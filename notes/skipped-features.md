@@ -2,4 +2,5 @@
      contains the text of a line (without formatting, any letter case). RLX Patches has its own about page. -->
 * List contributors for all time
 * Redesign of the About dialog
+* Settings - Credits: Blur the header and float the buttons
 * Remove the deprecated "Hide preview comment" setting

@@ -1,33 +1,26 @@
-<!-- 2.9.0-dev.1 -->
+<!-- 2.9.0-dev.6 -->
 ✨ Yeni özellikler
-• Altyazılar: Çevrilmiş altyazılar indirilen videolarla birlikte kaydedilir
-• DeArrow: "Bulanıklaştırılmamış küçük resimleri göster" ayarı kaldırıldı, YouTube'un hassas içerik olarak bulanıklaştırdığı küçük resimler hep bulanık kalır
-• Animasyonları zorla: "Arama çubuğu imlecini canlandır" ayarı eklendi, imleç solarken daha az kare çizilir
-• Düzen bileşenlerini gizle: Yorumlar bandı ve Siz menüsü filtrelerine kendi metninizi ekleyebilirsiniz
-• Shorts bileşenlerini gizle: Üstteki Gemini ve doğrudan mesaj simgeleri gizlenebilir
-• Gezinme çubuğu: Cam kenar, cam oynatıcı denetimlerinin kenarıyla eşleştirilebilir
-• Niconico yorumları: Çevrilen yorumlar için renk eklendi
-• Oynatıcı: Oynatıcı simgeleri seçili tema renginde gösterilebilir
-• Dizi Takipçisi: Bölümler tek tek gizlenip geri getirilebilir
-• Ayarlar: İlgili anahtarlar listelerde birleştirildi
-• Yorumları çevir yaması eklendi
-• Litho iş parçacığı sınırını devre dışı bırakma ayarı eklendi
-• MicroG desteği: app.morphe.android.gms paket adlı Morphe MicroG 8.0 kullanılır
-• Ambiyans modu: "İzleme sayfası ortam renkleri" eklendi
-• Altyazılar: Tam ekranda aşağı sürüklerken altyazılar gizlenir
-• Çift dokunma eylemlerini devre dışı bırak: Çift dokunarak sarma göstergesini kapatma seçeneği eklendi
-• Animasyonları zorla: Shorts oynatıcısının oynatma çubuğu ilerlemesi kesintisiz hareket eder
-• Cam oynatıcı kontrol düğmeleri: Işıklı kenarı gizleme seçeneği eklendi
-• Düzen bileşenlerini gizle: Akışlarda tam video başlıkları gösterilir
-• Video eylem düğmelerini gizle: Beğeni sayısını gizleme seçeneği eklendi
-• Sıvı cam: Oynatıcı ve mini oynatıcı düğmelerini bulanıklık yerine sıvı cam olarak çizme seçeneği eklendi
-• Gezinme çubuğu: Siz düğmesini araç çubuğuna taşıma seçeneği eklendi
-• Oynatma listesi iyileştirmeleri: Bir videoya dokununca oynatma listesi panelinin konumunu koruma seçeneği eklendi
-• Video yer imleri: Bir videonun tüm yer imleri basılı tutarak silinebilir
-• Video akışlarını taklit et: "Morphe MicroG akış sahteciliği" eklendi
-• Discord Rich Presence: Animasyonlu durum görselleri gösterilir
-• Eski YouTube yazı tipini geri yükle yaması eklendi
-• Sıvı cam gezinme çubuğu, Shorts zaman çubuğu konumu ve özel Shorts beğenilen kalp eklendi
+• SponsorBlock: Bölümlere verdiğiniz oylar gösterilir ve geri alınabilir
+• Altyazılar: Altyazı seçimleri kanala göre hatırlanır
+• Cam oynatıcı kontrol düğmeleri: Arama çubuğu küçük resimlerindeki zaman damgası, bölüm ve en çok yeniden oynatılan etiketleri, oynatıcı düğmelerinin ayarlarıyla cam veya sıvı cam olarak çizilir
+• Sıvı cam: Ana sayfa akışının cam üst çubuğunu sıvı cam olarak çizme seçeneği eklendi
+• Cam üst çubuk yaması eklendi
+• Shorts süresi yaması eklendi
+• Tam ekranda videoyu kamera kesiğinden uzak tutan otomatik hizalama eklendi
+• Cam oynatıcı kontrol düğmeleri: Oynatıcı düğmeleri, mini oynatıcı düğmeleri, hızlı eylemler, atlama düğmeleri, kaydırma denetimleri göstergesi ve ısı haritası için ayrı cam ve sıvı cam ayarları eklendi
+• Arka planda oynatma kısıtlamalarını kaldır: Medya bildirimini yalnızca arka planda gösterme seçeneği eklendi
+• SponsorBlock: Olumsuz oylanan bölümler gizlenir
+• Sesli çeviri: Ses ayarı ve Yandex yedek anahtarı eklendi
+• Sesli çeviri: Yandex ayarları dışa aktarılır
+• Sesli çeviri: Yandex'te jetonla oturum açılabilir
+• Özel iletişim kutuları yerine ayar ekranları ve ortak denetimler kullanılır
+• Düzen bileşenlerini gizle: "Videolarınızı gizle" ayarı eklendi
+• Sıvı cam: Ayarlar iletişim kutusunun yerini ayar ekranı aldı
+• Oynatma hızı: Shorts'ta Instagram Reels tarzı 2x hız kilidi eklendi
+• Sesli çeviri: Yandex sesleri eklendi
+• Canlı yayın takvimi yaması eklendi
+• Küçük resimlerin sansürünü kaldır yaması eklendi
+• Snackbar bildirimlerine ve sararken gösterilen ısı haritasına cam ve sıvı cam eklendi
 
 🌟 Mod özellikleri
 • Tüm ana Morphe yamaları, ilk açılıştan itibaren RLX görünümü ve hazır ayarlarıyla
