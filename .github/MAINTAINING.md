@@ -15,7 +15,10 @@ Each published build removes the older releases at its end: the newest 3 publish
 
 Every published build becomes the latest release. The workflow builds [RLX Patches](https://github.com/RAMiK4/rlx-patches) from source with the additions in `extras/` (update checker, experimental notice), patches the source APK with the patches RLX Patches enables by default, writes the patched APK again smaller (`scripts/shrink_apk.py`: Morphe CLI compresses the patched DEX files at its fastest level; the same files, signed again with the same key), verifies package name and signature, uploads the APK to R2, publishes the release (links to the APK on R2) and updates `updates/*.json` for the in-app update check. RLX Patches already has the settings, theme colors, icons, voice-over translation and Save to device, so the mod adds none of these.
 
-There is one version of the app. `Clone app` is not used: the local tokens of Morphe MicroG need the package name of Morphe.
+Everyone gets one version of the app, with the package name of Morphe. The owner uses a clone, `com.hiby.music` (file `..._Mod_BBK_Clone.apk`): Android versions of BBK phones turn on features for that package name. Morphe MicroG allows it since Morphe Patches 2.9.0-dev.3 (`ROM_PACKAGE_NAMES` in `MicroGSupportPatch.kt`).
+
+- Published builds: the clone is in the *Artifacts* of the run (`bbk-clone`, kept 30 days), not in the release, on R2 or in the update info. It has no update check.
+- Test builds of RLX Patches are the clone. Test builds of Morphe Patches (input `morphe`) and of the update dialog (`update_preview`, `r2_test`) have the package name of Morphe.
 
 | Update info | File | Package | Theme colors |
 |---|---|---|---|
