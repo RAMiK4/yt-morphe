@@ -378,17 +378,24 @@ jobs:
             else echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$1"; fi
           }
 
-          # The only version: the package name of Morphe, with the RLX theme colors and settings
-          # $1 id (update info), $2 package
+          # $1 id (update info), $2 package, $3 "clone": the BBK clone of the owner, which is not published: not in the
+          # release, not on R2 and without an update check
           build_app() {
-            local id=$1 pkg=$2
+            local id=$1 pkg=$2 clone="" dir="$RUNNER_TEMP/out"
+            [ "${3:-}" != "clone" ] || clone=$pkg
             local opts="$RUNNER_TEMP/options-$id.json"
             local base="${FILE_PREFIX}-v${YT_VERSION}_${BUILD_LABEL}"
             # Test builds keep their build number, so that two of them are told apart on the phone
             [ "${{ inputs.publish }}" = "true" ] || base="${base}-b${BUILD}"
             # A Morphe Patches test build is not the mod
             [ "$MORPHE_MODE" = "true" ] || base="${base}_Mod"
-            local out="$RUNNER_TEMP/out/${base}.apk"
+            if [ -n "$clone" ]; then
+              base="${base}_BBK_Clone"
+              # Published builds: out/ is what everyone gets
+              [ "${{ inputs.publish }}" != "true" ] || dir="$RUNNER_TEMP/clone"
+              mkdir -p "$dir"
+            fi
+            local out="$dir/${base}.apk"
 
             echo "::group::$pkg"
             # Notes of this build: English from Morphe; other languages from changelog/<language>.md,
@@ -407,8 +414,9 @@ jobs:
                 '. + {($lang): $text}' <<< "$changelogs")
             done
             jq --slurpfile yt "$RUNNER_TEMP/yt-patches.json" \
-               --arg updurl "$(update_url "$id")" \
-               --arg stableurl "$(update_url "$id-stable")" \
+               --arg clone "$clone" \
+               --arg updurl "$([ -n "$clone" ] || update_url "$id")" \
+               --arg stableurl "$([ -n "$clone" ] || update_url "$id-stable")" \
                --argjson changelogs "$changelogs" \
                --arg build "$CHECK_BUILD" \
                --arg verinfo "v$YT_VERSION · RLX $RLX_VER · Build $BUILD" '
@@ -418,7 +426,8 @@ jobs:
                 .value.enabled = ((.key as $k | $yt[0] | index($k)) != null
                                   or .key == "Change installer source")
               )
-              | if .[0].patches["Clone app"] then .[0].patches["Clone app"].enabled = false else . end
+              | if .[0].patches["Clone app"] then .[0].patches["Clone app"].enabled = ($clone != "") else . end
+              | if $clone != "" then opt("Clone app"; "packageName"; $clone) else . end
               # Theme colors changed in the app, starting with the RLX colors
               # A Morphe Patches test build keeps the colors of its Theme patch
               | if .[0].patches["Theme"] then
@@ -473,6 +482,12 @@ jobs:
               echo "::warning::CERT_SHA256 is not set, signature check skipped"
             fi
 
+            # The clone is not published, so it has no update info
+            if [ -n "$clone" ]; then
+              echo "::endgroup::"
+              return 0
+            fi
+
             # updates/<id>.json for the in-app update check (kept in the repository)
             local name
             name=$(basename "$out")
@@ -491,7 +506,7 @@ jobs:
               > "$RUNNER_TEMP/update-$id.json"
             # Stable channel (updates/<id>-stable.json): every published build, also on a dev Morphe version
             cp "$RUNNER_TEMP/update-$id.json" "$RUNNER_TEMP/update-$id-stable.json"
-            # The clone of earlier releases gets no builds of its own: its update dialog offers this app, with a
+            # The public clone of earlier releases gets no builds of its own: its update dialog offers this app, with a
             # note that it is installed as a new app
             jq '.variant = "hiby"
                 | .changelogs.en = "ⓘ This version replaces the clone and is installed as a new app. Export your settings in the clone and import them in the new app, then uninstall the clone.\n\n" + .changelogs.en
@@ -502,7 +517,19 @@ jobs:
             echo "::endgroup::"
           }
 
-          build_app morphe app.morphe.android.youtube
+          # Published: the app of Morphe's package name for everyone, and the clone for the owner (Artifacts).
+          # Test builds: RLX Patches as the clone, Morphe Patches with Morphe's package name. The tests of the update
+          # dialog need the update check, which the clone does not have.
+          if [ "$MORPHE_MODE" = "true" ]; then
+            build_app morphe app.morphe.android.youtube
+          elif [ "${{ inputs.publish }}" = "true" ]; then
+            build_app morphe app.morphe.android.youtube
+            build_app bbk com.hiby.music clone
+          elif [ "${{ inputs.update_preview }}" = "true" ] || [ "${{ inputs.r2_test }}" = "true" ]; then
+            build_app morphe app.morphe.android.youtube
+          else
+            build_app bbk com.hiby.music clone
+          fi
 
       - name: Set local time of test build
         if: ${{ !inputs.publish }}
@@ -520,6 +547,15 @@ jobs:
           name: test-build
           path: ${{ runner.temp }}/out/*.apk
           retention-days: 3
+
+      - name: Upload clone
+        if: ${{ inputs.publish }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: bbk-clone
+          path: ${{ runner.temp }}/clone/*.apk
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Upload to R2
         if: ${{ (inputs.publish || inputs.r2_test) && vars.DL_BASE_URL != '' }}
